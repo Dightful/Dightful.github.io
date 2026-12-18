@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="654" viewBox="0 0 940 654">
+<rect width="940" height="654" rx="10" fill="#232724"/>
+<path d="M0 54H940" stroke="#485048"/>
+<g font-family="Consolas, 'Courier New', monospace" font-size="15">
+<text x="22" y="32" fill="#f0eadb">MainFile.py</text>
+<text x="170" y="32" fill="#a7b0a1">DataBWindow.loading</text>
+<text x="916" y="32" text-anchor="end" fill="#a7b0a1">Python · SQLite</text>
+<text x="54" y="88" fill="#959b91" text-anchor="end">505</text><text x="76" y="88" fill="#e9e8dc" xml:space="preserve">        cur = connection.cursor()</text>
+<text x="54" y="112" fill="#959b91" text-anchor="end">506</text><text x="76" y="112" fill="#e9e8dc" xml:space="preserve">        sqlstr = <tspan fill="#e6c58c">'SELECT * FROM Runs2'</tspan></text>
+<text x="54" y="136" fill="#959b91" text-anchor="end">507</text><text x="76" y="136" fill="#e9e8dc" xml:space="preserve">        results = cur.execute(sqlstr)</text>
+<text x="54" y="160" fill="#959b91" text-anchor="end">508</text><text x="76" y="160" fill="#e9e8dc" xml:space="preserve">        tablerow = <tspan fill="#b8d8b4">0</tspan></text>
+<text x="54" y="184" fill="#959b91" text-anchor="end">509</text><text x="76" y="184" fill="#e9e8dc" xml:space="preserve">        <tspan fill="#eaa9c6">self</tspan>.tableWidget.setRowCount(<tspan fill="#b8d8b4">0</tspan>)</text>
+<text x="54" y="208" fill="#959b91" text-anchor="end">510</text><text x="76" y="208" fill="#e9e8dc" xml:space="preserve">        <tspan fill="#eaa9c6">self</tspan>.tableWidget.setRowCount(<tspan fill="#b8d8b4">200</tspan>)</text>
+<text x="54" y="232" fill="#959b91" text-anchor="end">511</text><text x="76" y="232" fill="#e9e8dc" xml:space="preserve">        <tspan fill="#eaa9c6">for</tspan> col <tspan fill="#eaa9c6">in</tspan> results:</text>
+<text x="54" y="256" fill="#959b91" text-anchor="end">512</text><text x="76" y="256" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget.setItem(tablerow, <tspan fill="#b8d8b4">0</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">0</tspan>])))</text>
+<text x="54" y="280" fill="#959b91" text-anchor="end">513</text><text x="76" y="280" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget.setItem(tablerow, <tspan fill="#b8d8b4">1</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">1</tspan>])))</text>
+<text x="54" y="304" fill="#959b91" text-anchor="end">514</text><text x="76" y="304" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget.setItem(tablerow, <tspan fill="#b8d8b4">2</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">2</tspan>])))</text>
+<text x="54" y="328" fill="#959b91" text-anchor="end">515</text><text x="76" y="328" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget.setItem(tablerow, <tspan fill="#b8d8b4">3</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">3</tspan>])))</text>
+<text x="54" y="352" fill="#959b91" text-anchor="end">516</text><text x="76" y="352" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget.setItem(tablerow, <tspan fill="#b8d8b4">4</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">4</tspan>])))</text>
+<text x="54" y="376" fill="#959b91" text-anchor="end">517</text><text x="76" y="376" fill="#e9e8dc" xml:space="preserve">            tablerow += <tspan fill="#b8d8b4">1</tspan></text>
+<text x="54" y="400" fill="#959b91" text-anchor="end">518</text><text x="76" y="400" fill="#e9e8dc" xml:space="preserve"></text>
+<text x="54" y="424" fill="#959b91" text-anchor="end">519</text><text x="76" y="424" fill="#e9e8dc" xml:space="preserve">        sqlstr = <tspan fill="#e6c58c">'SELECT * FROM Algorithms'</tspan></text>
+<text x="54" y="448" fill="#959b91" text-anchor="end">520</text><text x="76" y="448" fill="#e9e8dc" xml:space="preserve">        results = cur.execute(sqlstr)</text>
+<text x="54" y="472" fill="#959b91" text-anchor="end">521</text><text x="76" y="472" fill="#e9e8dc" xml:space="preserve">        tablerow = <tspan fill="#b8d8b4">0</tspan></text>
+<text x="54" y="496" fill="#959b91" text-anchor="end">522</text><text x="76" y="496" fill="#e9e8dc" xml:space="preserve">        <tspan fill="#eaa9c6">self</tspan>.tableWidget_2.setRowCount(<tspan fill="#b8d8b4">0</tspan>)</text>
+<text x="54" y="520" fill="#959b91" text-anchor="end">523</text><text x="76" y="520" fill="#e9e8dc" xml:space="preserve">        <tspan fill="#eaa9c6">self</tspan>.tableWidget_2.setRowCount(<tspan fill="#b8d8b4">9</tspan>)</text>
+<text x="54" y="544" fill="#959b91" text-anchor="end">524</text><text x="76" y="544" fill="#e9e8dc" xml:space="preserve">        <tspan fill="#eaa9c6">for</tspan> col <tspan fill="#eaa9c6">in</tspan> results:</text>
+<text x="54" y="568" fill="#959b91" text-anchor="end">525</text><text x="76" y="568" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget_2.setItem(tablerow, <tspan fill="#b8d8b4">0</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">0</tspan>])))</text>
+<text x="54" y="592" fill="#959b91" text-anchor="end">526</text><text x="76" y="592" fill="#e9e8dc" xml:space="preserve">            <tspan fill="#eaa9c6">self</tspan>.tableWidget_2.setItem(tablerow, <tspan fill="#b8d8b4">1</tspan>, QtWidgets.QTableWidgetItem(<tspan fill="#eaa9c6">str</tspan>(col[<tspan fill="#b8d8b4">1</tspan>])))</text>
+<text x="54" y="616" fill="#959b91" text-anchor="end">527</text><text x="76" y="616" fill="#e9e8dc" xml:space="preserve">            tablerow += <tspan fill="#b8d8b4">1</tspan></text>
+</g></svg>
