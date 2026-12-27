@@ -28,7 +28,7 @@ No build step or server-side runtime is required.
 - Layout and responsive styling are in `style.css`.
 - Browser captures and project output are in `assets/`.
 
-The illustrated previews are custom artwork. The Route Looper, Enigma and 2048 images are supplied screenshots. Sorting and Snake use supplied videos. Raspberry Pi Hardware Diagnostics includes its hardware photo and demonstration video. The Threaded Card Game uses a diagram from the project brief. One-Path and Poetry Rhyme Tool screenshots are captures of the locally running projects. The MOT Tester is in progress.
+The illustrated previews are custom artwork. The Route Looper, Enigma and 2048 images are supplied screenshots. Sorting and Snake use supplied videos. Raspberry Pi Hardware Diagnostics includes its hardware photo and demonstration video. The Threaded Card Game uses a diagram from the project brief. One-Path and Poetry Rhyme Tool screenshots are captures of the locally running projects. MOT Predictor is in progress.
 
 GitHub links retain the existing account name because it owns the repositories.
 
