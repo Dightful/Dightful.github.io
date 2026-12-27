@@ -1,5 +1,12 @@
 window.PORTFOLIO_SNIPPETS = [
   {
+    "start": 16,
+    "id": "diagnostics",
+    "filename": "diagnostics.c",
+    "language": "C",
+    "code": "static int set_led(int on)\n{\n    FILE *led = fopen(led_path, \"w\");\n    if (led == NULL) {\n        perror(\"Cannot open LED interface\");\n        return 1;\n    }\n\n    if (fprintf(led, \"%d\\n\", on) < 0) {\n        perror(\"Cannot write LED state\");\n        fclose(led);\n        return 1;\n    }\n    if (fclose(led) != 0) {\n        perror(\"Cannot close LED interface\");\n        return 1;\n    }\n    return 0;\n}"
+  },
+  {
     "start": 14,
     "id": "route",
     "filename": "RoutePlanningService.cs",

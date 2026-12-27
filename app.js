@@ -1,10 +1,11 @@
 const projects = [
   {id:'route', title:'Route Looper', category:'MOBILE APPLICATION', color:'#a33c54', wash:'#f3dce1', tags:['C#','.NET MAUI','Python','GitHub Actions','Docker'], repo:'RouteLooper', link:'https://play.google.com/store/apps/details?id=com.routelooper.app&pcampaignid=web_share', linkLabel:'Google Play', description:'A route-planning app for runners, cyclists and drivers, with map previews, elevation details and GPX export. GitHub Actions checks the app and API and packages backend release candidates.', detail:'The .NET MAUI Android app connects to a FastAPI routing service powered by GraphHopper. Its application layer uses a gateway interface to separate route planning from HTTP. GitHub Actions runs tests, builds the Android app and API container, and packages backend release candidates.'},
-  {id:'mot', title:'MOT Tester', category:'IN DEVELOPMENT', color:'#84602a', wash:'#eee1c7', tags:['In progress'], description:'An MOT testing project currently in development. More details will be added when it is ready.', detail:'This project is a placeholder while development continues.'},
+  {id:'diagnostics', title:'Raspberry Pi Hardware Diagnostics', category:'EMBEDDED LINUX & CI', color:'#37624e', wash:'#dce9df', tags:['C','Embedded Linux','Python','OOP testing','Jenkins','Git'], repo:'raspberry-pi-hardware-diagnostics', description:'A low-level C diagnostics tool for a Raspberry Pi LED, backed by Python tests, a Makefile and a Jenkins build pipeline.', detail:'This personal embedded Linux project writes to a configured LED brightness interface on a Raspberry Pi. It provides on, off, blink and self-test commands. Python unit tests simulate the interface with temporary files, while Jenkins builds the program, runs the tests and archives the executable.'},
   {id:'genetic', title:'Genetic Algorithm Visualiser', category:'ALGORITHM VISUALISATION', color:'#25665d', wash:'#d6e9df', tags:['Python','Django','OOP'], repo:'GeneticAlgorithmVisualiser', link:'https://one-path.onrender.com/', linkLabel:'Visit website', description:'An interactive travelling salesperson visualiser comparing genetic search with brute force across a map of islands.', detail:'A shared RouteSearch base class handles validation and scoring. The genetic solver adds tournament selection, ordered crossover and mutation.'},
   {id:'cards', title:'Threaded Card Game', category:'CONCURRENT PROGRAMMING', color:'#773e79', wash:'#ecdded', tags:['Java','Threads','OOP'], repo:'CardGameWithThreading', description:'A multiplayer card simulation in Java where each player runs in a separate thread and exchanges cards with neighbouring decks.', detail:'The Player class extends Thread and maintains its own hand and references to adjacent decks. A shared game object communicates when a player wins.'},
   {id:'enigma', title:'C++ Enigma Machine', category:'CIPHER SIMULATION', color:'#485b92', wash:'#dfe4f4', tags:['C++','OOP'], repo:'EnigmaMachine', description:'A C++ simulation of the Enigma cipher, with configurable rotors, a reflector and a plugboard.', detail:'The Rotors class models rotor positions and traverses the wiring in both directions as each character is transformed.'},
   {id:'sorting', title:'Sorting Algorithms', category:'A-LEVEL PROJECT', color:'#86512d', wash:'#f0dfc9', tags:['Python','Visualisation','A-Level'], repo:'Visual-Representation-of-Sorting-Algorithms', description:'This is my A-level project. It visualises sorting algorithms by scrambling an image and sorting its pixels back into place, with timing comparisons across image resolutions.', detail:'This is my A-level project exploring how sorting algorithms behave as the amount of data grows. Choose an image and an algorithm, then watch the visualiser restore the shuffled pixels to their original positions.'},
+  {id:'mot', title:'MOT Tester · ML', category:'IN DEVELOPMENT', color:'#84602a', wash:'#eee1c7', tags:['Machine learning','In progress'], description:'An MOT tester machine learning project currently in development. More details will be added as the project progresses.', detail:'A work in progress. More information and project material will be added when they are ready.'},
   {id:'snake', title:'Snake Game', category:'CONSOLE GAME', color:'#486638', wash:'#dfebd4', tags:['C++','Game loop'], repo:'SnakeGameConsoleApplication', description:'A console snake game built in C++, with directional input, food collection, collision detection and scoring.', detail:'The game loop updates the tail, moves the head and checks for collisions with walls and the snake’s own body.'},
   {id:'2048', title:'2048 Clone', category:'CONSOLE GAME', color:'#9b4431', wash:'#f3dcd2', tags:['C#','Game logic'], repo:'2048GameClone', description:'A C# take on 2048, with a four-by-four board, directional moves, tile merging and score tracking.', detail:'The game stores the board in a two-dimensional array and processes each move through tile shifting and merging routines.'},
   {id:'poetry', title:'Poetry Rhyme Tool', category:'WEB TOOL', color:'#765638', wash:'#ede2d0', tags:['HTML','CSS','JavaScript','API integration'], repo:'PoetryRhymeTool', website:'https://dightful.github.io/PoetryRhymeTool/', description:'A small writing tool that uses the Datamuse API to find rhyming words and definitions for poetry and lyrics.', detail:'The browser fetches rhymes from the Datamuse API, falls back to near rhymes when needed and renders results with definitions.'}
@@ -109,6 +110,7 @@ function setColors(el,p) {
 }
 const list = document.getElementById('projects');
 const codeNotes = {
+  diagnostics: 'The C program opens the Linux LED brightness interface, writes a validated state and reports file errors. Its commands include on, off, blink and a self-test sequence. The Python tests inherit from unittest.TestCase and redirect the configurable LED path to a temporary file, so they can check commands and final state without hardware. Jenkins runs the Makefile build and test targets. The schematic documents the breadboard and GPIO circuit. I also documented that automated tests verify software behavior, while confirming the physical LED lights still needs a visual check on the Pi.',
   route: 'RoutePlanningService validates the request and passes it to an IRouteGateway. Dependency injection lets the service work with any implementation of that interface, keeping the application logic independent of HTTP.',
   genetic: 'Ordered crossover preserves a segment from one parent and fills the remaining positions from the other. GeneticAlgorithm inherits from RouteSearch, which supplies shared scoring and validation. Tournament selection and mutation help the population explore new routes.',
   enigma: 'Rotor_Traversal maps a letter through a rotor using its current offset. The index wraps around the 26-letter alphabet, and the direction flag controls how the mapping is followed. This is an example of modular indexing and encapsulation inside the Rotors class.',
@@ -126,6 +128,10 @@ Object.assign(projects.find(p=>p.id==='cards'), {
   detail:'Players and decks form a ring. Each player starts with four cards, draws from the left deck and discards a non-preferred card to the right deck. The player threads continue until someone has four matching values and signals the end of the game.'
 });
 function mediaFor(p, interactive=false) {
+  if(p.id==='diagnostics') {
+    const image='<img src="assets/raspberry-pi-led.jpg" alt="Raspberry Pi connected to a breadboard with a red LED and jumper wires">';
+    return '<button type="button" class="art media-frame diagnostics-photo" aria-label="Open Raspberry Pi hardware diagnostics project view">'+image+'</button>';
+  }
   if(p.id==='enigma') {
     return '<div class="media-frame enigma-stack" tabindex="0" role="region" aria-label="Enigma screenshots, scroll to see all three">'+
       ['top','middle','bottom'].map((n,i)=>'<img src="assets/enigma-'+n+'.png" alt="Enigma console screenshot '+(i+1)+'">').join('')+'</div>';
@@ -161,6 +167,16 @@ function sortingOverview() {
     '<p>Bubble, Insertion, Cocktail, Heap, Quick, Radix, Shell, Selection and Bucket sort.</p></section>'+
     '<section><h4>Comparing performance</h4><p>An automatic stopwatch records each run. A SQLite database stores timings so you can compare algorithms and image sizes.</p></section>'+
     '</div></section>';
+}
+function diagnosticsOverview() {
+  return '<section class="route-overview" aria-labelledby="diagnostics-overview-title">'+
+    '<h3 id="diagnostics-overview-title">Hardware to software</h3>'+
+    '<div class="route-sections">'+
+    '<section><h4>Embedded C</h4><p>A Linux command-line program writes to the configured LED brightness interface. It supports on, off, validated blink counts and a self-test sequence.</p></section>'+
+    '<section><h4>Electronics</h4><p>The project includes a schematic for a Raspberry Pi GPIO, series resistor and red LED, plus the breadboard setup and live demo. I documented how to check the real component datasheet and verify the physical result.</p></section>'+
+    '<section><h4>Python OOP tests</h4><p>Tests inherit from unittest.TestCase and use temporary files in place of the hardware interface. They check valid and invalid commands, missing paths, blink behavior and the final self-test state.</p></section>'+
+    '<section><h4>Git and Jenkins CI</h4><p>The repository shows feature branches and five merged pull requests. Jenkins runs the Makefile build and automated tests, then archives the executable. This brings reviewed Git changes into a repeatable build pipeline.</p></section>'+
+    '</div><p class="route-source">The software tests check program behavior. I still verify that the physical LED lights during the on-device self-test.</p></section>';
 }
 function websiteLink(p) {
   return p.website ? '<p class="website-line"><a href="'+p.website+'" target="_blank" rel="noopener noreferrer">The website ↗</a></p>' : '';
@@ -208,16 +224,17 @@ function openProject(p,i) {
     (p.link ? '<a href="'+p.link.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">'+p.linkLabel+' ↗</a>' : '');
   const sourceImage=p.id==='genetic' ? '<img class="source-image" src="assets/genetic-graph.png" alt="Graph comparing genetic algorithm and brute-force route search"><p class="image-caption">Project output · genetic and brute-force comparison</p>' : '';
   const screenshot=p.id==='poetry' || p.id==='genetic' ? '<img class="project-screenshot" src="assets/'+(p.id==='poetry'?'poetry':'genetic')+'-screen.png" alt="'+p.title+' running in a browser"><p class="image-caption">Project interface · browser capture</p>' : '';
-  const supplied=['route','enigma','sorting','snake','2048','cards'].includes(p.id);
+  const supplied=['route','diagnostics','enigma','sorting','snake','2048','cards'].includes(p.id);
   const preview=supplied ? mediaFor(p)+'<p class="image-caption">'+(p.id==='cards'?'Player and deck ring':p.id==='enigma'?'Console screenshots · scroll to view all three':['sorting','snake'].includes(p.id)?'Project demonstration':'Project screenshot')+'</p>' :
     screenshot || '<div class="art">'+artFor(p)+'</div><p class="image-caption">Illustrated project preview</p>';
+  const diagnosticsDemo=p.id==='diagnostics' ? '<figure class="diagnostics-demo"><video controls playsinline preload="metadata" aria-label="Raspberry Pi LED self-test demonstration"><source src="assets/raspberry-pi-diagnostics-demo.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Hardware self-test running on the Raspberry Pi</figcaption></figure>' : '';
   const sqlView=p.id==='sorting' ? '<figure class="sorting-sql"><a href="assets/sorting-sql-code.svg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size SQL code image"><img src="assets/sorting-sql-code.svg" alt="Python source excerpt showing SQLite queries in DataBWindow.loading"></a>'+
     '<figcaption><h3>SQLite timing queries</h3><p>This excerpt from MainFile.py queries the Runs and Algorithms tables using SQLite. It iterates over the returned rows and fills the Qt tables so recorded timings and algorithm names can be viewed in the application.</p></figcaption></figure>' : '';
   const note=codeNotes[p.id]?'<section class="code-explanation"><h3>A snippet of the code</h3><p>'+codeNotes[p.id]+'</p></section>':'';
   content.innerHTML='<div class="detail-kicker">PROJECT '+String(i+1).padStart(2,'0')+' / '+p.category+'</div>'+
     '<h2 class="detail-title" id="detail-title">'+p.title+'</h2>'+websiteLink(p)+'<p class="detail-description">'+p.detail+'</p>'+
-    (p.id==='route'?routeOverview():p.id==='sorting'?sortingOverview():'')+
-    '<div class="detail-grid'+(p.id==='enigma'?' enigma-detail':'')+'"><div>'+preview+sqlView+sourceImage+
+    (p.id==='route'?routeOverview():p.id==='sorting'?sortingOverview():p.id==='diagnostics'?diagnosticsOverview():'')+
+    '<div class="detail-grid'+(p.id==='enigma'?' enigma-detail':'')+'"><div>'+preview+diagnosticsDemo+sqlView+sourceImage+
     '<div class="detail-actions">'+links+'</div></div><div>'+
     (p.id==='enigma'?code+note:note+code)+'</div></div>';
   dialog.showModal();

@@ -58,6 +58,11 @@ em { font-weight: 400; }
 .media-frame:not(.enigma-stack) img { width: 100%; height: auto; max-height: 560px; object-fit: contain; }
 .project .media-frame:not(.enigma-stack) img { height: 100%; max-height: none; }
 #project-route .media-frame { background: #dbe5df; }
+#project-diagnostics .diagnostics-photo, .detail-grid .diagnostics-photo { background: #38342b; }
+#project-diagnostics .diagnostics-photo img, .detail-grid .diagnostics-photo img { transform: rotate(180deg); }
+.diagnostics-demo { margin: 18px 0 0; }
+.diagnostics-demo video { display: block; width: 100%; max-height: 420px; background: #202421; border: 1px solid var(--line); border-radius: 5px; }
+.diagnostics-demo figcaption { margin-top: 7px; color: var(--muted); font: 11px var(--mono); }
 #project-2048 .media-frame, .detail-grid .media-frame:has(img[src*="2048-console"]) { background: #1f2023; }
 #project-cards .media-frame, .detail-grid .media-frame:has(img[src*="card-ring"]) { background: #f8f8f8; }
 #project-cards .media-frame img, .detail-grid img[src*="card-ring"] { max-width: 100%; }
