@@ -58,6 +58,8 @@ em { font-weight: 400; }
 .media-frame:not(.enigma-stack) img { width: 100%; height: auto; max-height: 560px; object-fit: contain; }
 .project .media-frame:not(.enigma-stack) img { height: 100%; max-height: none; }
 #project-route .media-frame { background: #dbe5df; }
+#project-ir-replay .media-frame, .detail-grid .ir-replay-photo { background: #dce9e5; }
+#project-ir-replay .media-frame img { object-fit: cover !important; }
 #project-diagnostics .diagnostics-photo, .detail-grid .diagnostics-photo { background: #38342b; }
 #project-diagnostics .diagnostics-photo img, .detail-grid .diagnostics-photo img { transform: rotate(180deg); }
 .diagnostics-demo { margin: 18px 0 0; }
@@ -130,6 +132,10 @@ body.modal-open { overflow: hidden; }
 .route-sections h4 { font: 700 15px var(--sans); margin: 0 0 7px; }
 .route-sections p, .route-source { color: var(--muted); line-height: 1.55; font-size: 15px; }
 .route-source { margin-top: 12px; }
+.ir-replay-sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.ir-replay-sections section { border: 1px solid var(--line); border-radius: 5px; padding: 16px; background: #fff5; }
+.ir-replay-sections h4 { font: 700 15px var(--sans); margin: 0 0 7px; }
+.ir-replay-sections p { color: var(--muted); line-height: 1.55; font-size: 14px; }
 .detail-grid .art { cursor: default; }
 .detail-grid .art:hover svg { transform: none; }
 .code-panel { min-width: 0; background: #222522; color: #f1eee5; border-radius: 5px; overflow: hidden; }
@@ -164,7 +170,11 @@ body.modal-open { overflow: hidden; }
   .tags { margin: 12px 0 15px; }
   .detail-grid { grid-template-columns: 1fr; }
   .route-sections { grid-template-columns: 1fr; }
+  .ir-replay-sections { grid-template-columns: 1fr; }
   .scroll-cue { font-size: 9px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ir-replay-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }

@@ -1,6 +1,6 @@
 # Matthew Dawson — Selected Work
 
-A static portfolio built with HTML, CSS and JavaScript. It includes ten staggered project entries, scroll-based colour themes and fullscreen project views with source excerpts.
+A static portfolio built with HTML, CSS and JavaScript. It includes eleven staggered project entries, scroll-based colour themes and fullscreen project views with source excerpts.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ No build step or server-side runtime is required.
 - Layout and responsive styling are in `style.css`.
 - Browser captures and project output are in `assets/`.
 
-The illustrated previews are custom artwork. The Route Looper, Enigma and 2048 images are supplied screenshots. Sorting and Snake use supplied videos. Raspberry Pi Hardware Diagnostics includes its hardware photo and demonstration video. The Threaded Card Game uses a diagram from the project brief. One-Path and Poetry Rhyme Tool screenshots are captures of the locally running projects. MOT Predictor is in progress.
+The illustrated previews are custom artwork. The Route Looper, Enigma and 2048 images are supplied screenshots. Sorting and Snake use supplied videos. Both Raspberry Pi projects use hardware photos from their repositories; Hardware Diagnostics also has a demonstration video. The Threaded Card Game uses a diagram from the project brief. One-Path and Poetry Rhyme Tool screenshots are captures of the locally running projects. MOT Predictor is in progress.
 
 GitHub links retain the existing account name because it owns the repositories.
 
@@ -53,4 +53,4 @@ With Node.js 22 or newer and Chrome installed, set `CHROME_PATH` to the Chrome e
 node tests/smoke.cjs
 ```
 
-The test opens all ten project views and checks the mobile layout.
+The test opens all eleven project views and checks the mobile layout.

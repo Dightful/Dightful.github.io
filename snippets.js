@@ -1,5 +1,12 @@
 window.PORTFOLIO_SNIPPETS = [
   {
+    "start": 41,
+    "id": "ir-replay",
+    "filename": "gpio.c",
+    "language": "C",
+    "code": "int gpio_input_open(gpio_input_t *g, const char *chip, unsigned pin) {\n    struct gpioevent_request request = {0};\n    int fd = open(chip, O_RDONLY | O_CLOEXEC);\n    if (fd < 0) return -1;\n    request.lineoffset = pin;\n    request.handleflags = GPIOHANDLE_REQUEST_INPUT;\n    request.eventflags = GPIOEVENT_REQUEST_BOTH_EDGES;\n    snprintf(request.consumer_label, sizeof(request.consumer_label), \"irled-ir\");\n    int rc = ioctl(fd, GPIO_GET_LINEEVENT_IOCTL, &request); close(fd);\n    if (rc < 0) return -1;\n    g->fd = request.fd; return 0;\n}"
+  },
+  {
     "start": 16,
     "id": "diagnostics",
     "filename": "diagnostics.c",
